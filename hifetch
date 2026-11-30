@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+
+set -u
+
+usage() {
+    printf 'Usage: hifetch [--no-color]\n'
+}
+
+use_color=1
+case "${1:-}" in
+    --no-color) use_color=0 ;;
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    "")
+        ;;
+    *)
+        usage >&2
+        exit 2
+        ;;
+esac
+
+if [[ ! -t 1 ]] || [[ -n "${NO_COLOR:-}" ]]; then
+    use_color=0
+fi
+
+if (( use_color )); then
+    cyan=$'\033[1;36m'
+    red=$'\033[1;31m'
+    yellow=$'\033[1;33m'
+    reset=$'\033[0m'
+else
+    cyan=
+    red=
+    yellow=
+    reset=
+fi
+
+source /etc/os-release
+os_name=${PRETTY_NAME:-Debian}
+user_name=${USER:-$(id -un)}
+host_name=$(hostname)
+kernel=$(uname -r)
+cpu_name=$(awk -F ': ' '/model name/ {print $2; exit}' /proc/cpuinfo)
+cpu_name=${cpu_name:-unknown}
+uptime=$(uptime -p 2>/dev/null || uptime)
+memory=$(awk '
+    /MemTotal:/ { total = $2 }
+    /MemAvailable:/ { available = $2 }
+    END {
+        if (total > 0) {
+            printf "%.1f GiB / %.1f GiB", (total - available) / 1048576, total / 1048576
+        } else {
+            print "unknown"
+        }
+    }
+' /proc/meminfo)
+disk=$(df -h / | awk 'NR == 2 {print $3 " / " $2 " (" $5 ")"}')
+packages=$(dpkg-query -f '${binary:Package}\n' -W 2>/dev/null | wc -l)
+shell_name=${SHELL##*/}
+
+logo=(
+    '   __  '
+    '  /  \ '
+    ' | \_/ '
+    ' \     '
+)
+
+info=(
+    "${red}${user_name}@${host_name}${reset}"
+    "${yellow}------------------------------${reset}"
+    "${cyan}OS${reset}       ${os_name}"
+    "${cyan}Kernel${reset}   ${kernel}"
+    "${cyan}Uptime${reset}   ${uptime}"
+    "${cyan}CPU${reset}      ${cpu_name}"
+    "${cyan}Memory${reset}   ${memory}"
+    "${cyan}Disk${reset}     ${disk:-unknown}"
+    "${cyan}Packages${reset} ${packages}"
+    "${cyan}Shell${reset}    ${shell_name:-unknown}"
+)
+
+for ((i = 0; i < ${#info[@]} || i < ${#logo[@]}; i++)); do
+    printf '%b%-35s%b  %b\n' "$red" "${logo[i]:-}" "$reset" "${info[i]:-}"
+done
