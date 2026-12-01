@@ -39,7 +39,7 @@ if [[ ${1:-} == update ]]; then
         printf 'hf update: could not create a temporary directory\n' >&2
         exit 1
     }
-    trap 'rm -f -- "$tmp_dir/commit.json" "$tmp_dir/hifetch" "$tmp_dir/hf"; rmdir -- "$tmp_dir"' EXIT
+    trap 'rm -f -- "$tmp_dir/commit.json" "$tmp_dir/hifetch" "$tmp_dir/hf" "$tmp_dir/windows 11.sh"; rmdir -- "$tmp_dir"' EXIT
 
     if ! download 'https://api.github.com/repos/minty-ruvox/hifetch/commits/main' "$tmp_dir/commit.json"; then
         printf 'hf update: failed to find the latest GitHub commit\n' >&2
@@ -60,9 +60,14 @@ if [[ ${1:-} == update ]]; then
         printf 'hf update: failed to download the current hf launcher\n' >&2
         exit 1
     fi
+    if ! download "https://raw.githubusercontent.com/minty-ruvox/hifetch/$commit/windows%2011.sh" "$tmp_dir/windows 11.sh"; then
+        printf 'hf update: failed to download the Windows logo\n' >&2
+        exit 1
+    fi
 
     if cmp -s "$tmp_dir/hifetch" "$script_dir/hifetch" &&
-        cmp -s "$tmp_dir/hf" "$script_dir/hf"; then
+        cmp -s "$tmp_dir/hf" "$script_dir/hf" &&
+        cmp -s "$tmp_dir/windows 11.sh" "$script_dir/windows 11.sh"; then
         printf 'hf is already up to date.\n'
         exit 0
     fi
@@ -89,11 +94,15 @@ if [[ ${1:-} == update ]]; then
         printf 'hf update: failed to install hifetch in %s\n' "$script_dir" >&2
         exit 1
     fi
+    if ! install -m 644 -- "$tmp_dir/windows 11.sh" "$script_dir/windows 11.sh"; then
+        printf 'hf update: failed to install the Windows logo in %s\n' "$script_dir" >&2
+        exit 1
+    fi
     if ! install -m 755 -- "$tmp_dir/hf" "$script_dir/hf"; then
         printf 'hf update: failed to install hf in %s\n' "$script_dir" >&2
         exit 1
     fi
-    printf 'hf and hifetch were updated.\n'
+    printf 'hf, hifetch, and the Windows logo were updated.\n'
     exit 0
 fi
 

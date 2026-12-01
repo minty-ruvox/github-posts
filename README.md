@@ -74,6 +74,7 @@ On Linux or macOS, install the Bash launcher for your user:
 mkdir -p "$HOME/.local/bin"
 install -m 755 "hifetch 10" "$HOME/.local/bin/hifetch"
 install -m 755 hf "$HOME/.local/bin/hf"
+install -m 644 "windows 11.sh" "$HOME/.local/bin/windows 11.sh"
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
@@ -83,6 +84,7 @@ The `export` applies to the current terminal. Add it to your shell startup file 
 sudo install -d /usr/local/bin
 sudo install -m 755 "hifetch 10" /usr/local/bin/hifetch
 sudo install -m 755 hf /usr/local/bin/hf
+sudo install -m 644 "windows 11.sh" "/usr/local/bin/windows 11.sh"
 ```
 
 On Windows 10/11, install the PowerShell launcher in your user bin directory:
@@ -109,11 +111,11 @@ After installing the launcher, run it with:
 hifetch
 ```
 
-Choose a Fastfetch built-in logo by name (quotes are optional for names with spaces):
+Choose a logo by name. `Windows 11` uses the included block artwork; other names use Fastfetch's built-in logos:
 
 ```sh
-hf logo "Windows 11"
 hf logo Windows 11
+hf logo Fedora
 ```
 
 Or use a custom logo file, such as the included Windows block artwork:
@@ -142,7 +144,7 @@ If an update is available, `hf` asks before downloading and installing it. Type 
 
 ## Logo customization
 
-Fastfetch selects a logo automatically based on the OS. Run `hf logo <name>` to select a built-in logo, or `hf logo <path>` to display a custom logo file. Quote names or paths that contain spaces. See available built-in names with:
+Fastfetch selects a logo automatically based on the OS. Run `hf logo <name>` to select a logo, or `hf logo <path>` to display a custom logo file. Windows 11 selects the included block artwork; other names select a Fastfetch built-in logo. See available built-in names with:
 
 ```sh
 fastfetch --list-logos

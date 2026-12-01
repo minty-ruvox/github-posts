@@ -2,6 +2,8 @@
 
 set -u
 
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+
 usage() {
     printf 'Usage: hf [--no-color]\n       hf logo <name-or-file> [--no-color]\n'
 }
@@ -66,6 +68,11 @@ fi
 
 fastfetch_args=(--structure 'GPU:CPU:Memory:Uptime:OS:Kernel:WM:DE')
 if [[ -n $logo_value ]]; then
+    case "$logo_value" in
+        [Ww][Ii][Nn][Dd][Oo][Ww][Ss]\ 11)
+            logo_value="$script_dir/windows 11.sh"
+            ;;
+    esac
     if [[ -f $logo_value ]]; then
         fastfetch_args+=(--file "$logo_value")
     else
