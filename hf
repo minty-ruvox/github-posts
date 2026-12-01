@@ -10,7 +10,7 @@ if [[ ${1:-} == update ]]; then
         printf 'Usage: hf update\n' >&2
         exit 2
     fi
-    if [[ -f "$script_dir/hifetch 10" ]]; then
+    if [[ -f "$script_dir/Cargo.toml" ]]; then
         printf 'Install 10fetch and hf first, then run hf update from your PATH.\n' >&2
         exit 1
     fi
@@ -109,6 +109,21 @@ if [[ ${1:-} == update ]]; then
             ;;
     esac
 
+    fetch_bin_dir=$(cd -- "$(dirname -- "$fetch_path")" && pwd) || {
+        printf 'hf update: could not locate the installed 10fetch directory\n' >&2
+        exit 1
+    }
+    install_root=$(cd -- "$fetch_bin_dir/.." && pwd) || {
+        printf 'hf update: could not locate the Cargo install root\n' >&2
+        exit 1
+    }
+    if [[ -L "$install_root/bin/hifetch" ]] && [[ $(readlink "$install_root/bin/hifetch") == tenfetch ]]; then
+        if ! rm -- "$install_root/bin/hifetch"; then
+            printf 'hf update: could not remove the old hifetch alias\n' >&2
+            exit 1
+        fi
+    fi
+
     if (( binary_update )); then
         if ! download "https://github.com/minty-ruvox/10fetch/archive/$commit.tar.gz" "$tmp_dir/source.tar.gz"; then
             printf 'hf update: failed to download the current Rust source\n' >&2
@@ -123,19 +138,11 @@ if [[ ${1:-} == update ]]; then
             exit 1
         fi
 
-        fetch_bin_dir=$(cd -- "$(dirname -- "$fetch_path")" && pwd) || {
-            printf 'hf update: could not locate the installed 10fetch directory\n' >&2
-            exit 1
-        }
-        install_root=$(cd -- "$fetch_bin_dir/.." && pwd) || {
-            printf 'hf update: could not locate the Cargo install root\n' >&2
-            exit 1
-        }
         if ! cargo install --path "$tmp_dir/source" --root "$install_root" --force; then
             printf 'hf update: Cargo could not install 10fetch\n' >&2
             exit 1
         fi
-        for alias in 10fetch 10f hifetch; do
+        for alias in 10fetch 10f; do
             if ! ln -sf tenfetch "$install_root/bin/$alias"; then
                 printf 'hf update: could not create the %s command alias\n' "$alias" >&2
                 exit 1

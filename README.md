@@ -1,6 +1,6 @@
 # 10fetch
 
-Small launchers for [Fastfetch](https://github.com/fastfetch-cli/fastfetch). The Linux/macOS launcher is written in Rust and can be run as `10fetch` or `10f` (`hifetch` remains as a compatibility alias). Windows 10/11 can use `hifetch 10.ps1`.
+Small launchers for [Fastfetch](https://github.com/fastfetch-cli/fastfetch). The Linux/macOS launcher is written in Rust and can be run as `10fetch` or `10f`. Windows 10/11 can use `10fetch.ps1`.
 
 They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM), uptime, OS, kernel, window manager (WM), and desktop environment (DE). They do not display IP addresses. The Bash `hf` helper lets you choose a logo with `hf logo <name>` and check for updates with `hf update`.
 
@@ -75,19 +75,17 @@ mkdir -p "$HOME/.local/bin"
 cargo install --path . --root "$HOME/.local" --force
 ln -sf tenfetch "$HOME/.local/bin/10fetch"
 ln -sf tenfetch "$HOME/.local/bin/10f"
-ln -sf tenfetch "$HOME/.local/bin/hifetch"
 install -m 755 hf "$HOME/.local/bin/hf"
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 ```
 
-`10fetch` is the primary command; `10f` and `hifetch` are aliases. The `export` applies to the current terminal. Add it to your shell startup file if you want it in future terminals. For a system-wide install instead:
+`10fetch` is the primary command and `10f` is its short alias. The `export` applies to the current terminal. Add it to your shell startup file if you want it in future terminals. For a system-wide install instead:
 
 ```sh
 sudo install -d /usr/local/bin
 sudo cargo install --path . --root /usr/local --force
 sudo ln -sf tenfetch /usr/local/bin/10fetch
 sudo ln -sf tenfetch /usr/local/bin/10f
-sudo ln -sf tenfetch /usr/local/bin/hifetch
 sudo install -m 755 hf /usr/local/bin/hf
 ```
 
@@ -98,7 +96,7 @@ On Windows 10/11, install the PowerShell launcher in your user bin directory:
 ```powershell
 $bin = Join-Path $HOME 'bin'
 New-Item -ItemType Directory -Force $bin | Out-Null
-Copy-Item ".\hifetch 10.ps1" (Join-Path $bin 'hifetch.ps1') -Force
+Copy-Item ".\10fetch.ps1" (Join-Path $bin '10fetch.ps1') -Force
 $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
 $pathEntries = @($userPath -split ';' | Where-Object { $_ })
 if ($pathEntries -notcontains $bin) {
@@ -139,10 +137,10 @@ hf logo "./windows 11.sh"
 On Windows PowerShell, run the installed script with:
 
 ```powershell
-& "$HOME\bin\hifetch.ps1"
+& "$HOME\bin\10fetch.ps1"
 ```
 
-Add `--no-color` to a Rust launcher or `hf` command, for example `10fetch --no-color` or `hf logo Windows 11 --no-color`. In PowerShell, use `& "$HOME\bin\hifetch.ps1" -NoColor`. From the downloaded folder, run `cargo run -- --no-color` or `& ".\hifetch 10.ps1" -NoColor`.
+Add `--no-color` to a Rust launcher or `hf` command, for example `10fetch --no-color` or `hf logo Windows 11 --no-color`. In PowerShell, use `& "$HOME\bin\10fetch.ps1" -NoColor`. From the downloaded folder, run `cargo run -- --no-color` or `& ".\10fetch.ps1" -NoColor`.
 
 ## Update
 
