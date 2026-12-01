@@ -109,10 +109,11 @@ After installing the launcher, run it with:
 hifetch
 ```
 
-Choose a Fastfetch built-in logo by name:
+Choose a Fastfetch built-in logo by name (quotes are optional for names with spaces):
 
 ```sh
 hf logo "Windows 11"
+hf logo Windows 11
 ```
 
 Or use a custom logo file, such as the included Windows block artwork:

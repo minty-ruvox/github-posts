@@ -7,6 +7,7 @@ usage() {
 }
 
 logo_value=
+use_color=1
 if [[ ${1:-} == -h || ${1:-} == --help ]]; then
     usage
     exit 0
@@ -14,15 +15,32 @@ fi
 
 if [[ ${1:-} == logo ]]; then
     shift
-    if [[ -z ${1:-} || ${1:-} == -* ]]; then
+    while (($# > 0)); do
+        case "$1" in
+            --no-color) use_color=0 ;;
+            -h|--help)
+                usage
+                exit 0
+                ;;
+            -*)
+                usage >&2
+                exit 2
+                ;;
+            *)
+                if [[ -n $logo_value ]]; then
+                    logo_value+=' '
+                fi
+                logo_value+=$1
+                ;;
+        esac
+        shift
+    done
+    if [[ -z $logo_value ]]; then
         usage >&2
         exit 2
     fi
-    logo_value=$1
-    shift
 fi
 
-use_color=1
 for arg in "$@"; do
     case "$arg" in
         --no-color) use_color=0 ;;
