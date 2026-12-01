@@ -1,6 +1,6 @@
-# hifetch
+# 10fetch
 
-Small launchers for [Fastfetch](https://github.com/fastfetch-cli/fastfetch). The Linux/macOS launcher is written in Rust and can be run as `10fetch` or `10f` (`hifetch` remains an alias). Windows 10/11 can use `hifetch 10.ps1`.
+Small launchers for [Fastfetch](https://github.com/fastfetch-cli/fastfetch). The Linux/macOS launcher is written in Rust and can be run as `10fetch` or `10f` (`hifetch` remains as a compatibility alias). Windows 10/11 can use `hifetch 10.ps1`.
 
 They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM), uptime, OS, kernel, window manager (WM), and desktop environment (DE). They do not display IP addresses. The Bash `hf` helper lets you choose a logo with `hf logo <name>` and check for updates with `hf update`.
 
@@ -9,8 +9,8 @@ They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM)
 Clone the repository:
 
 ```sh
-git -c init.defaultObjectFormat=sha256 clone https://github.com/minty-ruvox/hifetch.git
-cd hifetch
+git -c init.defaultObjectFormat=sha256 clone https://github.com/minty-ruvox/10fetch.git
+cd 10fetch
 ```
 
 Or use **Code → Download ZIP** on the GitHub repository page.
@@ -66,7 +66,7 @@ winget install fastfetch
 - OpenBSD: `pkg_add fastfetch` (snapshots only)
 - Android (Termux): `pkg install fastfetch`
 
-## Install hifetch
+## Install 10fetch
 
 On Linux or macOS, build and install the Rust launcher for your user:
 

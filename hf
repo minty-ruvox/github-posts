@@ -54,7 +54,7 @@ if [[ ${1:-} == update ]]; then
     }
     trap 'rm -rf -- "$tmp_dir"' EXIT
 
-    if ! download 'https://api.github.com/repos/minty-ruvox/hifetch/commits/main' "$tmp_dir/commit.json"; then
+    if ! download 'https://api.github.com/repos/minty-ruvox/10fetch/commits/main' "$tmp_dir/commit.json"; then
         printf 'hf update: failed to find the latest GitHub commit\n' >&2
         exit 1
     fi
@@ -63,11 +63,11 @@ if [[ ${1:-} == update ]]; then
         printf 'hf update: GitHub returned an invalid commit ID\n' >&2
         exit 1
     fi
-    if ! download "https://raw.githubusercontent.com/minty-ruvox/hifetch/$commit/Cargo.toml" "$tmp_dir/Cargo.toml"; then
+    if ! download "https://raw.githubusercontent.com/minty-ruvox/10fetch/$commit/Cargo.toml" "$tmp_dir/Cargo.toml"; then
         printf 'hf update: failed to download the current Cargo manifest\n' >&2
         exit 1
     fi
-    if ! download "https://raw.githubusercontent.com/minty-ruvox/hifetch/$commit/hf" "$tmp_dir/hf"; then
+    if ! download "https://raw.githubusercontent.com/minty-ruvox/10fetch/$commit/hf" "$tmp_dir/hf"; then
         printf 'hf update: failed to download the current hf launcher\n' >&2
         exit 1
     fi
@@ -110,7 +110,7 @@ if [[ ${1:-} == update ]]; then
     esac
 
     if (( binary_update )); then
-        if ! download "https://github.com/minty-ruvox/hifetch/archive/$commit.tar.gz" "$tmp_dir/source.tar.gz"; then
+        if ! download "https://github.com/minty-ruvox/10fetch/archive/$commit.tar.gz" "$tmp_dir/source.tar.gz"; then
             printf 'hf update: failed to download the current Rust source\n' >&2
             exit 1
         fi
