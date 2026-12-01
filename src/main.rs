@@ -75,7 +75,7 @@ fn parse_args(args: &[String]) -> Result<Action, ()> {
 fn usage() {
     println!("Usage: 10fetch [--no-color]");
     println!("       10fetch logo <name-or-file> [--no-color]");
-    println!("Aliases: 10f, hifetch");
+    println!("Alias: 10f");
 }
 
 fn launch_fastfetch(options: Options) -> i32 {
