@@ -111,7 +111,7 @@ After installing the launcher, run it with:
 hifetch
 ```
 
-Choose a logo by name. `Windows 11` uses the included block artwork; other names use Fastfetch's built-in logos:
+Choose a logo by name. `Windows 11` uses the included centered blue block artwork; other names use Fastfetch's built-in logos:
 
 ```sh
 hf logo Windows 11
@@ -144,7 +144,7 @@ If an update is available, `hf` asks before downloading and installing it. Type 
 
 ## Logo customization
 
-Fastfetch selects a logo automatically based on the OS. Run `hf logo <name>` to select a logo, or `hf logo <path>` to display a custom logo file. Windows 11 selects the included block artwork; other names select a Fastfetch built-in logo. See available built-in names with:
+Fastfetch selects a logo automatically based on the OS. Run `hf logo <name>` to select a logo, or `hf logo <path>` to display a custom logo file. Windows 11 selects the included centered blue block artwork; other names select a Fastfetch built-in logo. See available built-in names with:
 
 ```sh
 fastfetch --list-logos
