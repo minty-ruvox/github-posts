@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+set -u
+
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+if [[ -f "$script_dir/hifetch 10" ]]; then
+    exec bash "$script_dir/hifetch 10" "$@"
+fi
+
+exec hifetch "$@"

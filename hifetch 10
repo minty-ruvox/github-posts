@@ -3,8 +3,24 @@
 set -u
 
 usage() {
-    printf 'Usage: bash "hifetch 10" [--no-color]\n'
+    printf 'Usage: hf [--no-color]\n       hf logo <name-or-file> [--no-color]\n'
 }
+
+logo_value=
+if [[ ${1:-} == -h || ${1:-} == --help ]]; then
+    usage
+    exit 0
+fi
+
+if [[ ${1:-} == logo ]]; then
+    shift
+    if [[ -z ${1:-} || ${1:-} == -* ]]; then
+        usage >&2
+        exit 2
+    fi
+    logo_value=$1
+    shift
+fi
 
 use_color=1
 for arg in "$@"; do
@@ -31,6 +47,13 @@ if ! command -v fastfetch >/dev/null 2>&1; then
 fi
 
 fastfetch_args=(--structure 'GPU:CPU:Memory:Uptime:OS:Kernel:WM:DE')
+if [[ -n $logo_value ]]; then
+    if [[ -f $logo_value ]]; then
+        fastfetch_args+=(--file "$logo_value")
+    else
+        fastfetch_args+=(--logo "$logo_value")
+    fi
+fi
 if (( ! use_color )); then
     fastfetch_args+=(--pipe)
 fi

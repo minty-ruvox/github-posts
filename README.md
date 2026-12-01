@@ -2,7 +2,7 @@
 
 Small launchers for [Fastfetch](https://github.com/fastfetch-cli/fastfetch). The recommended scripts are `hifetch 10` for Bash and `hifetch 10.ps1` for Windows PowerShell 10/11.
 
-They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM), uptime, OS, kernel, window manager (WM), and desktop environment (DE). They do not display IP addresses.
+They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM), uptime, OS, kernel, window manager (WM), and desktop environment (DE). They do not display IP addresses. The Bash launcher also lets you choose a logo with `hf logo <name>`.
 
 ## Download
 
@@ -73,13 +73,16 @@ On Linux or macOS, install the Bash launcher for your user:
 ```sh
 mkdir -p "$HOME/.local/bin"
 install -m 755 "hifetch 10" "$HOME/.local/bin/hifetch"
+install -m 755 hf "$HOME/.local/bin/hf"
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
 The `export` applies to the current terminal. Add it to your shell startup file if you want it in future terminals. For a system-wide install instead:
 
 ```sh
+sudo install -d /usr/local/bin
 sudo install -m 755 "hifetch 10" /usr/local/bin/hifetch
+sudo install -m 755 hf /usr/local/bin/hf
 ```
 
 On Windows 10/11, install the PowerShell launcher in your user bin directory:
@@ -106,17 +109,29 @@ After installing the launcher, run it with:
 hifetch
 ```
 
+Choose a Fastfetch built-in logo by name:
+
+```sh
+hf logo "Windows 11"
+```
+
+Or use a custom logo file, such as the included Windows block artwork:
+
+```sh
+hf logo "./windows 11.sh"
+```
+
 On Windows PowerShell, run the installed script with:
 
 ```powershell
 & "$HOME\bin\hifetch.ps1"
 ```
 
-Use `hifetch --no-color` to disable colors in Bash. In PowerShell, use `& "$HOME\bin\hifetch.ps1" -NoColor`. If you are running the scripts from the downloaded folder instead, use `bash "hifetch 10" --no-color` or `& ".\hifetch 10.ps1" -NoColor`.
+Add `--no-color` to a Bash command to disable colors, for example `hf logo "Windows 11" --no-color`. In PowerShell, use `& "$HOME\bin\hifetch.ps1" -NoColor`. If you are running the scripts from the downloaded folder instead, use `bash "hifetch 10" --no-color` or `& ".\hifetch 10.ps1" -NoColor`.
 
 ## Logo customization
 
-Fastfetch selects a logo automatically based on the OS. To choose another built-in logo, add `--logo`, followed by its name, to the Fastfetch arguments in the script. See available names with:
+Fastfetch selects a logo automatically based on the OS. Run `hf logo <name>` to select a built-in logo, or `hf logo <path>` to display a custom logo file. Quote names or paths that contain spaces. See available built-in names with:
 
 ```sh
 fastfetch --list-logos
