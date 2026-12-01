@@ -4,10 +4,6 @@ Small launchers for [Fastfetch](https://github.com/fastfetch-cli/fastfetch). The
 
 They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM), uptime, OS, kernel, window manager (WM), and desktop environment (DE). They do not display IP addresses.
 
-## Requirements
-
-Install Fastfetch for your operating system and make sure `fastfetch` is available in `PATH`. Use the [Fastfetch installation instructions](https://github.com/fastfetch-cli/fastfetch#installation) or your distribution's package manager.
-
 ## Download
 
 Clone the repository:
@@ -19,31 +15,104 @@ cd hifetch
 
 Or use **Code → Download ZIP** on the GitHub repository page.
 
+## Install Fastfetch
+
+Fastfetch is required. Install it with your OS package manager; use `sudo` or `doas` if needed.
+
+### Linux distributions
+
+| Distribution | Command |
+| --- | --- |
+| Debian 13+ / Ubuntu 25.04+ | `sudo apt install fastfetch` |
+| Ubuntu 22.04+ | `sudo add-apt-repository ppa:zhangsongcui3371/fastfetch && sudo apt update && sudo apt install fastfetch` |
+| Linux Mint / older Debian or Ubuntu | Download the matching `.deb` from the [Fastfetch releases](https://github.com/fastfetch-cli/fastfetch/releases/latest), then run `sudo apt install ./fastfetch-<architecture>.deb` |
+| Arch Linux | `sudo pacman -S fastfetch` |
+| Fedora | `sudo dnf install fastfetch` |
+| Gentoo | `sudo emerge --ask app-misc/fastfetch` |
+| Alpine | `sudo apk add --upgrade fastfetch` |
+| openSUSE | `sudo zypper install fastfetch` |
+| Void Linux | `sudo xbps-install fastfetch` |
+| Solus | `sudo eopkg install fastfetch` |
+| NixOS | Add `fastfetch` to `environment.systemPackages`, then run `sudo nixos-rebuild switch` |
+
+For NixOS, the configuration entry is:
+
+```nix
+environment.systemPackages = with pkgs; [ fastfetch ];
+```
+
+For other Linux distributions, older Debian/Ubuntu releases, and Slackware, see Fastfetch's [official installation guide](https://github.com/fastfetch-cli/fastfetch#installation) or [release downloads](https://github.com/fastfetch-cli/fastfetch/releases/latest).
+
+### macOS
+
+```sh
+brew install fastfetch
+```
+
+Or use MacPorts: `sudo port install fastfetch`.
+
+### Windows
+
+Install with WinGet, Scoop, or Chocolatey:
+
+```powershell
+winget install fastfetch
+```
+
+### BSD and Android
+
+- FreeBSD: `pkg install fastfetch`
+- NetBSD: `pkgin in fastfetch`
+- OpenBSD: `pkg_add fastfetch` (snapshots only)
+- Android (Termux): `pkg install fastfetch`
+
+## Install hifetch
+
+On Linux or macOS, install the Bash launcher for your user:
+
+```sh
+mkdir -p "$HOME/.local/bin"
+install -m 755 "hifetch 10" "$HOME/.local/bin/hifetch"
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+The `export` applies to the current terminal. Add it to your shell startup file if you want it in future terminals. For a system-wide install instead:
+
+```sh
+sudo install -m 755 "hifetch 10" /usr/local/bin/hifetch
+```
+
+On Windows 10/11, install the PowerShell launcher in your user bin directory:
+
+```powershell
+$bin = Join-Path $HOME 'bin'
+New-Item -ItemType Directory -Force $bin | Out-Null
+Copy-Item ".\hifetch 10.ps1" (Join-Path $bin 'hifetch.ps1') -Force
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+$pathEntries = @($userPath -split ';' | Where-Object { $_ })
+if ($pathEntries -notcontains $bin) {
+    [Environment]::SetEnvironmentVariable('Path', (($pathEntries + $bin) -join ';'), 'User')
+}
+$env:Path = "$bin;$env:Path"
+```
+
+The last line updates the current PowerShell session; future sessions get the saved user `PATH`.
+
 ## Run
 
-On Linux or another Bash environment:
+After installing the launcher, run it with:
 
 ```sh
-bash "hifetch 10"
+hifetch
 ```
 
-Disable colors when needed:
-
-```sh
-bash "hifetch 10" --no-color
-```
-
-On Windows 10 or 11, open PowerShell in the downloaded folder:
+On Windows PowerShell, run the installed script with:
 
 ```powershell
-& ".\hifetch 10.ps1"
+& "$HOME\bin\hifetch.ps1"
 ```
 
-Use `-NoColor` to disable colors:
-
-```powershell
-& ".\hifetch 10.ps1" -NoColor
-```
+Use `hifetch --no-color` to disable colors in Bash. In PowerShell, use `& "$HOME\bin\hifetch.ps1" -NoColor`. If you are running the scripts from the downloaded folder instead, use `bash "hifetch 10" --no-color` or `& ".\hifetch 10.ps1" -NoColor`.
 
 ## Logo customization
 
