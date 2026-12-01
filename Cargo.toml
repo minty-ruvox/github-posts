@@ -1,0 +1,13 @@
+[package]
+name = "tenfetch"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+
+[[bin]]
+name = "tenfetch"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+strip = true
