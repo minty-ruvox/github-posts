@@ -39,15 +39,24 @@ if [[ ${1:-} == update ]]; then
         printf 'hf update: could not create a temporary directory\n' >&2
         exit 1
     }
-    trap 'rm -f -- "$tmp_dir/hifetch" "$tmp_dir/hf"; rmdir -- "$tmp_dir"' EXIT
+    trap 'rm -f -- "$tmp_dir/commit.json" "$tmp_dir/hifetch" "$tmp_dir/hf"; rmdir -- "$tmp_dir"' EXIT
 
+    if ! download 'https://api.github.com/repos/minty-ruvox/hifetch/commits/main' "$tmp_dir/commit.json"; then
+        printf 'hf update: failed to find the latest GitHub commit\n' >&2
+        exit 1
+    fi
+    commit=$(sed -n 's/^[[:space:]]*"sha": "\([[:xdigit:]]\{40,64\}\)",$/\1/p' "$tmp_dir/commit.json" | sed -n '1p')
+    if [[ ! $commit =~ ^[[:xdigit:]]{40,64}$ ]]; then
+        printf 'hf update: GitHub returned an invalid commit ID\n' >&2
+        exit 1
+    fi
     if ! download \
-        'https://raw.githubusercontent.com/minty-ruvox/hifetch/main/hifetch%2010' \
+        "https://raw.githubusercontent.com/minty-ruvox/hifetch/$commit/hifetch%2010" \
         "$tmp_dir/hifetch"; then
         printf 'hf update: failed to download the current hifetch script\n' >&2
         exit 1
     fi
-    if ! download 'https://raw.githubusercontent.com/minty-ruvox/hifetch/main/hf' "$tmp_dir/hf"; then
+    if ! download "https://raw.githubusercontent.com/minty-ruvox/hifetch/$commit/hf" "$tmp_dir/hf"; then
         printf 'hf update: failed to download the current hf launcher\n' >&2
         exit 1
     fi
