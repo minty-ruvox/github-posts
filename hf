@@ -3,6 +3,91 @@
 set -u
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+
+if [[ ${1:-} == update ]]; then
+    shift
+    if (($# > 0)); then
+        printf 'Usage: hf update\n' >&2
+        exit 2
+    fi
+    if [[ -f "$script_dir/hifetch 10" ]]; then
+        printf 'Install hf and hifetch first, then run hf update from your PATH.\n' >&2
+        exit 1
+    fi
+    if command -v curl >/dev/null 2>&1; then
+        download() {
+            curl --fail --location --silent --show-error --output "$2" "$1"
+        }
+    elif command -v wget >/dev/null 2>&1; then
+        download() {
+            wget --quiet --output-document="$2" "$1"
+        }
+    else
+        printf 'hf update: curl or wget is required but neither was found in PATH\n' >&2
+        exit 1
+    fi
+    if ! command -v cmp >/dev/null 2>&1 || ! command -v install >/dev/null 2>&1; then
+        printf 'hf update: cmp and install are required but were not found in PATH\n' >&2
+        exit 1
+    fi
+    if [[ ! -w $script_dir || ! -f "$script_dir/hifetch" || ! -f "$script_dir/hf" ]]; then
+        printf 'hf update: cannot update the installed files in %s\n' "$script_dir" >&2
+        exit 1
+    fi
+
+    tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/hf-update.XXXXXX") || {
+        printf 'hf update: could not create a temporary directory\n' >&2
+        exit 1
+    }
+    trap 'rm -f -- "$tmp_dir/hifetch" "$tmp_dir/hf"; rmdir -- "$tmp_dir"' EXIT
+
+    if ! download \
+        'https://raw.githubusercontent.com/minty-ruvox/hifetch/main/hifetch%2010' \
+        "$tmp_dir/hifetch"; then
+        printf 'hf update: failed to download the current hifetch script\n' >&2
+        exit 1
+    fi
+    if ! download 'https://raw.githubusercontent.com/minty-ruvox/hifetch/main/hf' "$tmp_dir/hf"; then
+        printf 'hf update: failed to download the current hf launcher\n' >&2
+        exit 1
+    fi
+
+    if cmp -s "$tmp_dir/hifetch" "$script_dir/hifetch" &&
+        cmp -s "$tmp_dir/hf" "$script_dir/hf"; then
+        printf 'hf is already up to date.\n'
+        exit 0
+    fi
+
+    if [[ ! -t 0 ]]; then
+        printf 'hf update found an update but needs an interactive terminal to confirm it.\n' >&2
+        exit 1
+    fi
+    printf 'An hf update is available. Update now? [y/N] '
+    answer=
+    if ! IFS= read -r answer; then
+        printf '\nNo response; update canceled.\n' >&2
+        exit 1
+    fi
+    case "$answer" in
+        y|Y|yes|YES|Yes) ;;
+        *)
+            printf 'Update canceled.\n'
+            exit 0
+            ;;
+    esac
+
+    if ! install -m 755 -- "$tmp_dir/hifetch" "$script_dir/hifetch"; then
+        printf 'hf update: failed to install hifetch in %s\n' "$script_dir" >&2
+        exit 1
+    fi
+    if ! install -m 755 -- "$tmp_dir/hf" "$script_dir/hf"; then
+        printf 'hf update: failed to install hf in %s\n' "$script_dir" >&2
+        exit 1
+    fi
+    printf 'hf and hifetch were updated.\n'
+    exit 0
+fi
+
 if [[ -f "$script_dir/hifetch 10" ]]; then
     exec bash "$script_dir/hifetch 10" "$@"
 fi

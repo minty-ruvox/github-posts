@@ -2,7 +2,7 @@
 
 Small launchers for [Fastfetch](https://github.com/fastfetch-cli/fastfetch). The recommended scripts are `hifetch 10` for Bash and `hifetch 10.ps1` for Windows PowerShell 10/11.
 
-They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM), uptime, OS, kernel, window manager (WM), and desktop environment (DE). They do not display IP addresses. The Bash launcher also lets you choose a logo with `hf logo <name>`.
+They use Fastfetch's automatic OS logo detection and show GPU, CPU, memory (RAM), uptime, OS, kernel, window manager (WM), and desktop environment (DE). They do not display IP addresses. The Bash launcher also lets you choose a logo with `hf logo <name>` and check for updates with `hf update`.
 
 ## Download
 
@@ -17,7 +17,7 @@ Or use **Code → Download ZIP** on the GitHub repository page.
 
 ## Install Fastfetch
 
-Fastfetch is required. Install it with your OS package manager; use `sudo` or `doas` if needed.
+Fastfetch is required. Install it with your OS package manager; use `sudo` or `doas` if needed. The `hf update` command also requires `curl` or `wget`.
 
 ### Linux distributions
 
@@ -128,6 +128,16 @@ On Windows PowerShell, run the installed script with:
 ```
 
 Add `--no-color` to a Bash command to disable colors, for example `hf logo "Windows 11" --no-color`. In PowerShell, use `& "$HOME\bin\hifetch.ps1" -NoColor`. If you are running the scripts from the downloaded folder instead, use `bash "hifetch 10" --no-color` or `& ".\hifetch 10.ps1" -NoColor`.
+
+## Update
+
+After installing the Bash launcher, check GitHub for newer `hf` and `hifetch` scripts:
+
+```sh
+hf update
+```
+
+If an update is available, `hf` asks before downloading and installing it. Type `y` to update; pressing Enter or typing `n` cancels. The install directory must be writable by your user.
 
 ## Logo customization
 
