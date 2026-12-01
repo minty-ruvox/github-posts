@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+set -u
+
+usage() {
+    printf 'Usage: bash "hifetch 10" [--no-color]\n'
+}
+
+use_color=1
+for arg in "$@"; do
+    case "$arg" in
+        --no-color) use_color=0 ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        *)
+            usage >&2
+            exit 2
+            ;;
+    esac
+done
+
+if [[ ! -t 1 ]] || [[ -n "${NO_COLOR:-}" ]]; then
+    use_color=0
+fi
+
+if ! command -v fastfetch >/dev/null 2>&1; then
+    printf 'hifetch 10: fastfetch is required but was not found in PATH\n' >&2
+    exit 1
+fi
+
+fastfetch_args=(--structure 'GPU:CPU:Memory:Uptime:OS:Kernel:WM:DE')
+if (( ! use_color )); then
+    fastfetch_args+=(--pipe)
+fi
+
+exec fastfetch "${fastfetch_args[@]}"
